@@ -1,11 +1,5 @@
-fastapi
-uvicorn
-python-multipart
+
+streamlit
 groq
-chromadb
-pypdf
-python-docx
-streamlit
-langchain
-streamlit
-langchain
+python-dotenv
+
