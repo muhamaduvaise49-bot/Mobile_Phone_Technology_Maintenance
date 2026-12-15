@@ -3,8 +3,8 @@
 from dotenv import load_dotenv
 import streamlit as st
 
-from utils.groq_client import is_groq_configured
-from utils.styles import load_custom_css
+from groq_client import is_groq_configured
+from styles import load_custom_css
 
 # Load environment variables from .env securely at startup
 load_dotenv()
