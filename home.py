@@ -2,6 +2,7 @@
 
 import streamlit as st
 
+from phone_viewer import render_phone_viewer
 from utils.groq_client import is_groq_configured
 from utils.styles import (
     render_callout,
@@ -11,7 +12,7 @@ from utils.styles import (
 )
 
 render_hero(
-    badge="AI-Powered Smartphone Knowledge & Support Hub",
+    badge="Smartphone care and learning",
     title="Mobile Phone Technology and Maintenance",
     subtitle=(
         "A beginner-friendly platform to learn how smartphones work, fix everyday "
@@ -19,6 +20,8 @@ render_hero(
         "Malayalam (മലയാളം) using Groq AI."
     ),
 )
+
+render_phone_viewer()
 
 col1, col2, col3, col4 = st.columns(4)
 with col1:

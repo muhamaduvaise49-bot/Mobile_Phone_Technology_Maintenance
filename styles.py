@@ -11,19 +11,20 @@ import streamlit as st
 CUSTOM_CSS = """
 <style>
 /* Global layout and typography */
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap');
 .stApp {
     background:
-        radial-gradient(ellipse at 85% 0%, rgba(37, 99, 235, 0.10), transparent 34%),
-        #090B10;
-    color: #F1F5F9;
-    font-family: "Segoe UI", "Inter", sans-serif;
+        radial-gradient(ellipse at 82% 0%, rgba(90, 129, 178, 0.13), transparent 36%),
+        #0B1118;
+    color: #E9EDF5;
+    font-family: "Figtree", "Segoe UI", sans-serif;
 }
 [data-testid="stHeader"] {
-    background: rgba(9, 11, 16, 0.82);
+    background: rgba(11, 17, 24, 0.82);
 }
 [data-testid="stSidebar"] {
-    background: #0D111A;
-    border-right: 1px solid #202938;
+    background: #0E151E;
+    border-right: 1px solid #253140;
 }
 [data-testid="stSidebarNav"] a {
     border-radius: 9px;
@@ -35,8 +36,8 @@ CUSTOM_CSS = """
     color: #BFDBFE;
 }
 [data-testid="stSidebarNav"] a[aria-current="page"] {
-    background: #172554;
-    color: #DBEAFE;
+    background: #24364A;
+    color: #E3EFFB;
 }
 .block-container {
     padding-top: 2rem;
@@ -44,26 +45,28 @@ CUSTOM_CSS = """
     max-width: 1280px;
 }
 h1, h2, h3, h4 {
-    color: #F8FAFC;
+    color: #F3F6FA;
     letter-spacing: -0.02em;
+    font-family: "Figtree", "Segoe UI", sans-serif;
 }
 h1 {
     font-weight: 750;
 }
 [data-testid="stMarkdownContainer"] a {
-    color: #93C5FD;
+    color: #A9C6E5;
 }
 [data-testid="stMarkdownContainer"] a:hover {
-    color: #BFDBFE;
+    color: #D0E0F2;
 }
 hr {
-    border-color: #273449;
+    border-color: #2A3746;
 }
 [data-testid="stMetric"] {
-    background: #111827;
-    border: 1px solid #273449;
+    background: linear-gradient(145deg, #151F2B, #111923);
+    border: 1px solid #2B3949;
     border-radius: 12px;
     padding: 1rem 1.1rem;
+    box-shadow: 0 8px 24px rgba(0,0,0,.16);
 }
 [data-testid="stMetricLabel"] {
     color: #94A3B8;
@@ -72,50 +75,50 @@ hr {
     color: #F8FAFC;
 }
 [data-testid="stBaseButton-primary"] {
-    background: #2563EB;
-    border: 1px solid #3B82F6;
+    background: #456B94;
+    border: 1px solid #6288B2;
     border-radius: 9px;
     color: #FFFFFF;
     font-weight: 600;
     transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 [data-testid="stBaseButton-primary"]:hover {
-    background: #1D4ED8;
-    border-color: #60A5FA;
+    background: #527DAA;
+    border-color: #8FB0D2;
     color: #FFFFFF;
 }
 [data-testid="stBaseButton-secondary"] {
-    background: #111827;
-    border: 1px solid #334155;
+    background: #151F2B;
+    border: 1px solid #364555;
     border-radius: 9px;
     color: #E2E8F0;
     font-weight: 600;
 }
 [data-testid="stBaseButton-secondary"]:hover {
-    background: #1E293B;
-    border-color: #60A5FA;
+    background: #202D3B;
+    border-color: #7898B8;
     color: #F8FAFC;
 }
 input, textarea {
-    background-color: #0F172A !important;
-    border-color: #334155 !important;
+    background-color: #101923 !important;
+    border-color: #364555 !important;
     color: #F8FAFC !important;
 }
 [data-testid="stChatMessage"] {
-    background: #111827;
-    border: 1px solid #273449;
+    background: #141D28;
+    border: 1px solid #2B3949;
     border-radius: 12px;
 }
 
 /* Sidebar branding card */
 .sidebar-brand {
-    background: linear-gradient(135deg, #101827 0%, #172554 100%);
-    border: 1px solid #273449;
+    background: linear-gradient(135deg, #17212D 0%, #26384B 100%);
+    border: 1px solid #34485D;
     color: #FFFFFF;
     padding: 1rem 1.1rem;
     border-radius: 14px;
     margin-bottom: 1rem;
-    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.22);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
 }
 .sidebar-brand h3 {
     margin: 0 0 0.25rem 0;
@@ -132,11 +135,13 @@ input, textarea {
 
 /* Hero Banner */
 .hero-banner {
-    background: linear-gradient(120deg, #101827 0%, #111827 58%, #172554 100%);
-    border: 1px solid #273449;
+    background:
+        radial-gradient(ellipse at 90% 15%, rgba(143,177,212,.18), transparent 35%),
+        linear-gradient(120deg, #111923 0%, #182431 58%, #26394B 100%);
+    border: 1px solid #34485D;
     color: #FFFFFF;
     padding: 2rem 2.2rem;
-    border-radius: 18px;
+    border-radius: 20px;
     margin-bottom: 1.6rem;
     box-shadow: 0 16px 36px rgba(0, 0, 0, 0.24);
 }
@@ -147,8 +152,7 @@ input, textarea {
     color: #E0F2FE;
     font-size: 0.78rem;
     font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    letter-spacing: 0.02em;
     padding: 0.28rem 0.75rem;
     border-radius: 999px;
     margin-bottom: 0.85rem;
