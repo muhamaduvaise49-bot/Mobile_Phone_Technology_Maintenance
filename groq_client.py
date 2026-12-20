@@ -22,7 +22,7 @@ PLACEHOLDER_KEY = "your_groq_api_key_here"
 # Friendly labels for common Groq chat models (ordered by preference)
 KNOWN_MODEL_LABELS: dict[str, str] = {
     "openai/gpt-oss-120b": "GPT-OSS 120B (Best for English & Malayalam)",
-    "qwen/qwen3.8-27b": "Qwen 3.8 27B (Strong Multilingual)",
+    "qwen/qwen3-32b": "Qwen 3 32B (Strong Multilingual)",
     "openai/gpt-oss-20b": "GPT-OSS 20B (Fast Responses)",
     "llama-3.3-70b-versatile": "Llama 3.3 70B Versatile",
     "llama-3.1-8b-instant": "Llama 3.1 8B Instant",
@@ -30,7 +30,7 @@ KNOWN_MODEL_LABELS: dict[str, str] = {
 
 DEFAULT_MODELS: dict[str, str] = {
     "openai/gpt-oss-120b": KNOWN_MODEL_LABELS["openai/gpt-oss-120b"],
-    "qwen/qwen3.8-27b": KNOWN_MODEL_LABELS["qwen/qwen3.8-27b"],
+    "qwen/qwen3-32b": KNOWN_MODEL_LABELS["qwen/qwen3-32b"],
     "openai/gpt-oss-20b": KNOWN_MODEL_LABELS["openai/gpt-oss-20b"],
 }
 
@@ -155,6 +155,10 @@ def generate_chat_response(
             "folder and replace `your_groq_api_key_here` with your real Groq API key from "
             "https://console.groq.com/keys, then refresh this page.",
         )
+
+    model_override = os.getenv("GROQ_MODEL", "").strip()
+    if model_override:
+        model = model_override
 
     system_prompt = build_system_prompt(language=language, device_type=device_type)
 

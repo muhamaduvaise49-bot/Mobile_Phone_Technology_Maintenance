@@ -388,14 +388,3 @@ def render_ask_ai_button(
     if st.button(button_label, key=btn_key, type="primary"):
         st.session_state["prefill_prompt"] = prompt_text
         st.switch_page("views/chatbot.py")
-│
-├── app.py
-├── groq_client.py
-├── styles.py
-├── requirements.txt
-├── chatbot.py
-├── battery_charging.py
-├── hardware_software.py
-├── home.py
-├── overheating.py
-└── maintenance_safety.py
